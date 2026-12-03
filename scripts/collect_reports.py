@@ -29,7 +29,7 @@ if m: status['engine'].update(cycles=int(m[1]),programs=int(m[2]),seed='0x575641
 formal=(WORK/'fifo-formal.log').read_text(errors='replace')
 formal_lines=re.findall(r'##[^\r\n]*',formal)
 (OUT/'fifo-formal.log').write_text('\n'.join(formal_lines)+'\n')
-status['fifo_formal']={'state':'pass' if formal.count('Status: PASSED')==4 and 'FAILED' not in formal else 'incomplete',
+status['fifo_formal']={'state':'pass' if formal.count('Status: PASSED')==6 and 'FAILED' not in formal else 'incomplete',
     'ordering_bmc_steps':16,'ordering_depth':4,'data_bits':8,'cover_reached_step':6,
     'occupancy_induction_depths':[8,64],'whole_design_formally_proved':False}
 mut=WORK/'mutations/results.json'
