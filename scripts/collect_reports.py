@@ -48,9 +48,22 @@ if fit.exists() and sta.exists():
 sof=ROOT/'fpga/build/xen10.sof'
 if sof.exists(): status['fpga_bitstream_sha256']=hashlib.sha256(sof.read_bytes()).hexdigest()
 status['rtl_sha256']={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'src').glob('*.v'))}
-status['physical_fpga_test']={'state':'not_run'}
-status['asic']={'state':'pending','pdk':'ihp-sg13cmos5l','pdk_commit':'89d42ee6d2fd9b50b86a1aada6fee6673c3e6008',
+board_report = OUT/'xen10-board.json'
+if board_report.exists():
+    board = json.loads(board_report.read_text())
+    status['physical_fpga_test'] = {key: board[key] for key in
+        ('state', 'check', 'samples', 'decoded_payload_or_measured_timing')}
+    status['physical_fpga_test']['report'] = board_report.name
+else:
+    status['physical_fpga_test'] = {'state': 'not_run'}
+unit = WORK/'tools-test.log'
+if unit.exists():
+    result = re.search(r'\b(\d+) passed\b', unit.read_text(errors='replace'))
+    if result:
+        status['host_tool_tests'] = {'state': 'pass', 'tests': int(result[1])}
+asic_report = OUT/'asic.json'
+status['asic']=json.loads(asic_report.read_text()) if asic_report.exists() else {'state':'pending','pdk':'ihp-sg13cmos5l','pdk_commit':'89d42ee6d2fd9b50b86a1aada6fee6673c3e6008',
     'librelane':'3.1.0.dev4','gds':False,'precheck':False,'gate_level_simulation':False,
-    'note':'Local PDK release downloads hit TLS failures; official GitHub Actions build is being prepared.'}
+    'workflow':'https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/workflows/gds.yaml'}
 (OUT/'status.json').write_text(json.dumps(status,indent=2)+'\n')
 print(json.dumps(status,indent=2))

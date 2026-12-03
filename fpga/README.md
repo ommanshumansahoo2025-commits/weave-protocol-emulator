@@ -17,7 +17,7 @@ The programming file is `build/xen10.sof`. Use the board's normal JTAG
 programming procedure. The manual also describes creating an SVF in Quartus
 and loading it with the supplied MAX 10 UrJTAG distribution. Existing FT2232
 drivers/programmer configuration are board-specific; no driver changes are
-part of this project. Physical board operation remains a separate test.
+part of this project.
 
 ## Autonomous mode
 
@@ -69,3 +69,23 @@ SPI bridge. Use the host API with an actual SPI transport on these pins.
 A useful board demonstration is to keep this SOF loaded while replacing
 the firmware with UART, I2C, the custom challenge protocol, and trace replay.
 Record the logic-analyzer output and the unchanged FPGA/RTL hash.
+
+## Repeat the USB-only hardware check
+
+With all switches off, run the board-supplied UrJTAG console. Enter
+`cable ft2232` and `detect`. Check for one Altera 10M25SAE144 in the chain.
+Load the volatile image with `svf weave-xen10.svf stop` from a directory
+where the SVF is available, then quit. The board's UrJTAG clips input
+lines at 100 characters, so keep the SVF path short.
+
+From the repository root on Windows, run:
+
+```powershell
+python scripts/check_xen10.py C:\path\to\UrJTAG\jtag.exe
+```
+
+The script takes 512 boundary-scan snapshots of the running circuit.
+It checks both engines, reset, fault, loader completion and protocol pin
+activity. The [bench result](../reports/xen10-board.json) gives the count
+of high and low samples for each pin. SPI and UART payloads and edge timing
+require a sufficiently fast, time-referenced capture.

@@ -1,13 +1,13 @@
 <testsuites name="results">
   <testsuite name="all" package="all">
-    <property name="random_seed" value="1796289635" />
-    <testcase name="loader_rejects_corruption_and_invalid_commands" classname="test_weave" file="test/test_weave.py" lineno="55" time="0.9979159832000732" sim_time_ns="614080.0" ratio_time="615362.425633063" />
-    <testcase name="exact_uart_transmit_and_receive" classname="test_weave" file="test/test_weave.py" lineno="76" time="3.9916574954986572" sim_time_ns="2825750.0" ratio_time="707913.9438157114" />
-    <testcase name="spi_all_modes_and_queue_backpressure" classname="test_weave" file="test/test_weave.py" lineno="105" time="14.229120969772339" sim_time_ns="6227130.0" ratio_time="437632.79637783783" />
-    <testcase name="i2c_open_drain_ack_and_stretch" classname="test_weave" file="test/test_weave.py" lineno="137" time="6.810081243515015" sim_time_ns="3001270.0" ratio_time="440709.8671338168" />
-    <testcase name="trace_to_replay_preserves_transition_intervals" classname="test_weave" file="test/test_weave.py" lineno="178" time="5.176805257797241" sim_time_ns="1930900.0" ratio_time="372990.65810746927" />
-    <testcase name="new_protocol_events_timeout_and_emergency_stop" classname="test_weave" file="test/test_weave.py" lineno="197" time="3.6329877376556396" sim_time_ns="1505590.0" ratio_time="414421.98782965186" />
-    <testcase name="firmware_only_custom_data_protocol" classname="test_weave" file="test/test_weave.py" lineno="218" time="4.1219823360443115" sim_time_ns="1589430.0000000019" ratio_time="385598.4500713094" />
-    <testcase name="jtag_tap_sequence_and_data_shift" classname="test_weave" file="test/test_weave.py" lineno="235" time="8.136915683746338" sim_time_ns="3579832.0" ratio_time="439949.50164603407" />
+    <property name="random_seed" value="1796292444" />
+    <testcase name="loader_rejects_corruption_and_invalid_commands" classname="test_weave" file="test/test_weave.py" lineno="55" time="1.8615412712097168" sim_time_ns="614080.0" ratio_time="329877.1880576905" />
+    <testcase name="exact_uart_transmit_and_receive" classname="test_weave" file="test/test_weave.py" lineno="76" time="7.394607782363892" sim_time_ns="2825750.0" ratio_time="382136.56263681786" />
+    <testcase name="spi_all_modes_and_queue_backpressure" classname="test_weave" file="test/test_weave.py" lineno="105" time="16.380927085876465" sim_time_ns="6227130.0" ratio_time="380145.15096456255" />
+    <testcase name="i2c_open_drain_ack_and_stretch" classname="test_weave" file="test/test_weave.py" lineno="137" time="7.931934833526611" sim_time_ns="3001270.0" ratio_time="378378.04558280867" />
+    <testcase name="trace_to_replay_preserves_transition_intervals" classname="test_weave" file="test/test_weave.py" lineno="178" time="6.417279005050659" sim_time_ns="1930900.0" ratio_time="300890.7667066218" />
+    <testcase name="new_protocol_events_timeout_and_emergency_stop" classname="test_weave" file="test/test_weave.py" lineno="197" time="5.288980007171631" sim_time_ns="1505590.0" ratio_time="284665.4738642393" />
+    <testcase name="firmware_only_custom_data_protocol" classname="test_weave" file="test/test_weave.py" lineno="218" time="5.345883369445801" sim_time_ns="1589430.0000000019" ratio_time="297318.4954023371" />
+    <testcase name="jtag_tap_sequence_and_data_shift" classname="test_weave" file="test/test_weave.py" lineno="235" time="12.306823968887329" sim_time_ns="3579832.0" ratio_time="290881.872451423" />
   </testsuite>
 </testsuites>

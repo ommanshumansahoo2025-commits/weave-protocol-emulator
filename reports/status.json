@@ -52,7 +52,15 @@
     "weave_trace.v": "4fc6552d53e98cb4b1ad5ec04a8a53e40de03e190b5ca23c01c1dd2c6637cdbb"
   },
   "physical_fpga_test": {
-    "state": "not_run"
+    "state": "pass",
+    "check": "autonomous startup and digital pin activity",
+    "samples": 512,
+    "decoded_payload_or_measured_timing": false,
+    "report": "xen10-board.json"
+  },
+  "host_tool_tests": {
+    "state": "pass",
+    "tests": 24
   },
   "asic": {
     "state": "pending",
@@ -62,6 +70,6 @@
     "gds": false,
     "precheck": false,
     "gate_level_simulation": false,
-    "note": "Local PDK release downloads hit TLS failures; official GitHub Actions build is being prepared."
+    "workflow": "https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/workflows/gds.yaml"
   }
 }

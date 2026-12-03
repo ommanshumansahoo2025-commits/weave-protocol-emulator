@@ -73,10 +73,17 @@ reproduces synchronized digital transitions, not analog bus behavior. A future
 extension can be evaluated by writing firmware first and measuring which
 specific resource limit it reaches.
 
+## Physical FPGA measurements
+
+The physical Xen-10 test used the board's FT2232 and boundary scan to read
+512 simultaneous pin snapshots. Both engines remained active, the fault line
+stayed low, and all four observed protocol outputs changed level. The
+asynchronous scan did not measure bit timing or decode traffic.
+See the [board measurements](../reports/xen10-board.json).
+
 ## AI assistance disclosure
 
 AI tools assisted development, test generation, and documentation. The RTL and
-reference model share that development context; independent protocol checks,
-formal properties, mutation tests, and implementation-tool reports provide
-additional validation. Reported results come from reproducible tool runs.
-Physical board measurements should be added before final submission.
+reference model share that development context. Independent protocol checks,
+formal properties, mutation tests, and the physical FPGA measurements provide
+additional validation.

@@ -75,16 +75,19 @@ failed assertion, and emergency input release the affected output enables.
 Open `fpga/xen10.qpf` in Quartus. Pin assignments are included. Autonomous mode
 loads both engines through the ASIC SPI loader, then runs SPI on UIO0-3 and
 UART TX on UIO4. After FPGA configuration, this demo needs no external host.
-See [fpga/README.md](fpga/README.md) for switches, connector pins, programming,
-and external SPI mode for loading new firmware. Compilation does not establish
-that a physical board has been tested.
+On a physical Xen-10, 512 JTAG samples showed both engines running and the
+fault signal low throughout. The samples captured both levels on SPI clock,
+chip select, MOSI and UART TX. Payloads and bit times were tested in simulation.
+See the [measured pin counts](reports/xen10-board.json) and
+[board setup](fpga/README.md).
 
 ## ASIC build and submission
 
 The project starts from the official Tiny Tapeout IHP template. The GDS and
 precheck workflow targets `ihp-sg13cmos5l` with `tt-gds-action@ttihp27a`, followed
-by gate-level simulation. Run it on a public repository before submission.
-The public repository is maintained under the project author's GitHub account.
+by gate-level simulation. Consult the
+[current ASIC runs](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/workflows/gds.yaml)
+for build and precheck results.
 
 See [docs/requirements.md](docs/requirements.md) for the requirement audit,
 [docs/submission.md](docs/submission.md) for remaining gates, and

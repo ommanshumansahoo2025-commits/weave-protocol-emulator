@@ -1,0 +1,59 @@
+{
+  "check": "autonomous startup and digital pin activity",
+  "state": "pass",
+  "method": "JTAG SAMPLE/PRELOAD, one shift dr per simultaneous pad sample",
+  "device": "10M25SAE144",
+  "samples": 512,
+  "levels": {
+    "reset_released": {
+      "low": 0,
+      "high": 512
+    },
+    "irq": {
+      "low": 90,
+      "high": 422
+    },
+    "run0": {
+      "low": 0,
+      "high": 512
+    },
+    "run1": {
+      "low": 0,
+      "high": 512
+    },
+    "trace_full": {
+      "low": 512,
+      "high": 0
+    },
+    "fault": {
+      "low": 512,
+      "high": 0
+    },
+    "external_host": {
+      "low": 512,
+      "high": 0
+    },
+    "loader_done": {
+      "low": 0,
+      "high": 512
+    },
+    "spi_sclk": {
+      "low": 490,
+      "high": 22
+    },
+    "spi_mosi": {
+      "low": 25,
+      "high": 487
+    },
+    "spi_cs_n": {
+      "low": 42,
+      "high": 470
+    },
+    "uart_tx": {
+      "low": 102,
+      "high": 410
+    }
+  },
+  "failed_checks": [],
+  "decoded_payload_or_measured_timing": false
+}

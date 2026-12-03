@@ -29,7 +29,7 @@ This audit distinguishes implementation from completed submission evidence.
 | Custom SDC must replace all constraints if used | Uses template ASIC clock/I/O constraints; separate FPGA SDC | No custom ASIC SDC |
 | No fixed protocol speed requirements | UART ~115200, SPI 500 kHz, conservative standard-mode I2C | RTL measurements documented |
 | Concurrent protocols/controller+target roles are pluses | Concurrent SPI/UART FPGA wrapper simulated; UART TX/RX, SPI/I2C controller | Partial optional coverage |
-| Public repository with RTL/tests | User repository created; source publication status tracked separately | Verify full publication |
+| Public repository with RTL/tests | Public source, examples, tests and reports in the linked repository | Published |
 | Passing GDS through Tiny Tapeout flow | Official workflow supplied | Required gate pending |
 | Passing Tiny Tapeout precheck | Official precheck job supplied | Required gate pending |
 | Gate-level simulation strongly recommended | Pad-level suite supports `GATES=yes` | Pending netlist |
@@ -39,7 +39,7 @@ This audit distinguishes implementation from completed submission evidence.
 | Teams optional; one entry per team | One project in the user's repository | Prepared; team/contact details user-owned |
 | Deadline January 18, 2027 23:59 AoE | `docs/submission.md`; IST conversion included | Final submission still needed |
 | Final submission via organizer form | Announcement had no final form on audit date | Await organizer form |
-| Video/demo optional | Board files and demonstration procedure supplied | Physical captures not yet recorded |
+| Video/demo optional | Xen-10 configured over USB. 512 JTAG samples checked startup and protocol pin activity | Physical smoke test passed. Payload and timing capture remains open |
 
 A successful FPGA compile is not evidence of ASIC DRC/LVS, pad timing,
 physical board operation, or competition submission. Update the pending rows
