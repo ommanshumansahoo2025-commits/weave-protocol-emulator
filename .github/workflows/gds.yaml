@@ -1,0 +1,33 @@
+name: gds
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'info.yaml'
+      - '.github/workflows/gds.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gds:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build CMOS5L GDS
+        uses: TinyTapeout/tt-gds-action@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l
+          tools-ref: 76fd03a5b3f83f2dedb358d35bf6daa1874f5e4c
+  precheck:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
+        with:
+          tools-ref: 76fd03a5b3f83f2dedb358d35bf6daa1874f5e4c
+  gl_test:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: TinyTapeout/tt-gds-action/gl_test@ttihp27a

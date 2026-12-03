@@ -1,0 +1,13 @@
+# SPI mode 2; 500 kHz at 50 MHz; SCLK0 MOSI1 MISO2 CS_n3.
+drive 9 11
+again: pull
+patch 8 0
+set x 7 50
+bit: out 1 msb pp 48
+patch 1 0
+in 2 msb 49
+patch 1 1
+jmp xdec bit
+patch 8 8
+push
+jmp always again

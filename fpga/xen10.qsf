@@ -1,0 +1,51 @@
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M25SAE144C8G
+set_global_assignment -name TOP_LEVEL_ENTITY xen10_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY build
+set_global_assignment -name VERILOG_FILE ../src/weave_fifo.v
+set_global_assignment -name VERILOG_FILE ../src/weave_engine.v
+set_global_assignment -name VERILOG_FILE ../src/weave_spi.v
+set_global_assignment -name VERILOG_FILE ../src/weave_trace.v
+set_global_assignment -name VERILOG_FILE ../src/tt_um_weave.v
+set_global_assignment -name VERILOG_FILE xen10_top.v
+set_global_assignment -name SEARCH_PATH .
+set_global_assignment -name HEX_FILE demo_frames.hex
+set_global_assignment -name SDC_FILE xen10.sdc
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name ENABLE_CONFIGURATION_PINS OFF
+set_global_assignment -name USE_CONFIGURATION_DEVICE OFF
+set_location_assignment PIN_26 -to clk50
+set_location_assignment PIN_66 -to emergency_stop
+set_location_assignment PIN_38 -to sw[0]
+set_location_assignment PIN_39 -to sw[1]
+set_location_assignment PIN_41 -to sw[2]
+set_location_assignment PIN_43 -to sw[3]
+set_location_assignment PIN_44 -to sw[4]
+set_location_assignment PIN_45 -to sw[5]
+set_location_assignment PIN_46 -to sw[6]
+set_location_assignment PIN_47 -to sw[7]
+set_location_assignment PIN_50 -to led[0]
+set_location_assignment PIN_52 -to led[1]
+set_location_assignment PIN_54 -to led[2]
+set_location_assignment PIN_56 -to led[3]
+set_location_assignment PIN_57 -to led[4]
+set_location_assignment PIN_58 -to led[5]
+set_location_assignment PIN_59 -to led[6]
+set_location_assignment PIN_60 -to led[7]
+set_location_assignment PIN_75 -to proto[0]
+set_location_assignment PIN_76 -to proto[1]
+set_location_assignment PIN_77 -to proto[2]
+set_location_assignment PIN_78 -to proto[3]
+set_location_assignment PIN_79 -to proto[4]
+set_location_assignment PIN_81 -to proto[5]
+set_location_assignment PIN_84 -to proto[6]
+set_location_assignment PIN_85 -to proto[7]
+set_location_assignment PIN_86 -to host_sclk
+set_location_assignment PIN_87 -to host_mosi
+set_location_assignment PIN_88 -to host_cs_n
+set_location_assignment PIN_89 -to host_miso
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to *
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to host_cs_n
+
+set_global_assignment -name LAST_QUARTUS_VERSION "23.1std.1 Lite Edition"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"

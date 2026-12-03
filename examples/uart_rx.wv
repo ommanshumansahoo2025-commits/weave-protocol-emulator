@@ -1,0 +1,14 @@
+# UIO4 UART RX, lane 1; 50 MHz, 115200 8N1.
+again: wait 16 0
+nop 649
+in 4 lsb 434
+in 4 lsb 434
+in 4 lsb 434
+in 4 lsb 434
+in 4 lsb 434
+in 4 lsb 434
+in 4 lsb 434
+in 4 lsb 434
+assert 16 16
+push
+jmp always again

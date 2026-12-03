@@ -1,0 +1,15 @@
+# 50 MHz / 434 = 115207 baud (+0.0064% from 115200).
+# UIO0 UART TX. Queue bytes with host command 0x06.
+drive 1 1
+again: pull
+drive 0 1 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+out 0 lsb pp 434
+patch 1 1 434
+jmp always again

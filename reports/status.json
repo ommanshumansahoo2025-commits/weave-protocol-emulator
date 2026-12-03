@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-03",
+  "repository": "https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator",
+  "rtl": {
+    "state": "pass",
+    "tests": 8,
+    "failures": 0
+  },
+  "engine": {
+    "state": "pass",
+    "tests": 1,
+    "failures": 0,
+    "cycles": 26878,
+    "programs": 205,
+    "seed": "0x57564153"
+  },
+  "fpga_simulation": {
+    "state": "pass",
+    "tests": 1,
+    "failures": 0
+  },
+  "fifo_formal": {
+    "state": "pass",
+    "ordering_bmc_steps": 16,
+    "ordering_depth": 4,
+    "data_bits": 8,
+    "cover_reached_step": 6,
+    "occupancy_induction_depths": [
+      8,
+      64
+    ],
+    "whole_design_formally_proved": false
+  },
+  "mutations": {
+    "state": "pass",
+    "detected": 6,
+    "total": 6
+  },
+  "quartus": {
+    "state": "pass",
+    "device": "10M25SAE144C8G",
+    "clock_hz": 50000000,
+    "logic_elements": 7934,
+    "minimum_reported_slack_ns": 0.095
+  },
+  "fpga_bitstream_sha256": "9c3d0e8cbffc838a4966b01ca38620c34a37e300eeec3dac0425599ea554f2bb",
+  "rtl_sha256": {
+    "tt_um_weave.v": "08674f487fa606ce8387c91365daf2380ebfb0b2002d2a142f80655f222dfaf5",
+    "weave_engine.v": "484a9d7e6751bb7f03c9235c2708f6ba752bcc32a4f1d2089425fac10aef3852",
+    "weave_fifo.v": "755e69b1a5d93c04a2b357e5c1bcf828632a9b0d93c0832d029a3a60513d0e21",
+    "weave_spi.v": "fac154c40a3b6167ab6a6a966e8a3215134084d861ae2d4981c7de53d20cdbfd",
+    "weave_trace.v": "4fc6552d53e98cb4b1ad5ec04a8a53e40de03e190b5ca23c01c1dd2c6637cdbb"
+  },
+  "physical_fpga_test": {
+    "state": "not_run"
+  },
+  "asic": {
+    "state": "pending",
+    "pdk": "ihp-sg13cmos5l",
+    "pdk_commit": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "librelane": "3.1.0.dev4",
+    "gds": false,
+    "precheck": false,
+    "gate_level_simulation": false,
+    "note": "Local PDK release downloads hit TLS failures; official GitHub Actions build is being prepared."
+  }
+}

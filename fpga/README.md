@@ -1,0 +1,71 @@
+# Xen-10 prototype
+
+Target: Altera MAX 10 **10M25SAE144C8G**, Xen-10 board. Pin mappings are from
+the supplied Xen10 User Manual, August 21, 2024, Tables 1, 2, 3, and 6.
+The supplied manual is not bundled in this source repository.
+
+## Build
+
+Open `xen10.qpf` with Quartus Prime Lite including MAX 10 support, then run
+Processing > Start Compilation. From a Quartus shell:
+
+```sh
+quartus_sh --flow compile xen10
+```
+
+The programming file is `build/xen10.sof`. Use the board's normal JTAG
+programming procedure. The manual also describes creating an SVF in Quartus
+and loading it with the supplied MAX 10 UrJTAG distribution. Existing FT2232
+drivers/programmer configuration are board-specific; no driver changes are
+part of this project. Physical board operation remains a separate test.
+
+## Autonomous mode
+
+Set all switches OFF. SW8 is active-high reset; turn it ON and then OFF to
+restart. On power-on the FPGA wrapper also holds reset briefly.
+
+The wrapper feeds CRC-protected serial frames into the unchanged ASIC loader,
+loads SPI firmware in lane0 and UART TX firmware in lane1, and starts both.
+SPI repeatedly sends 0xA5 at 500 kHz. UART on PROTO4 repeatedly sends 0x55
+at approximately 115200 baud. The loader drains SPI receive data each loop
+to avoid filling the receive queue. `verify_fpga.py` simulates this entire
+path and checks repeated data, both running engines, and emergency release.
+
+Probe HEADER-1 pins 1 (SCLK), 2 (MOSI), 4 (CS_n), and 5 (UART TX). Pin 3 is
+SPI MISO. It may be tied to MOSI for a physical loopback test. Use header
+pin 31 as ground. Digital I/O is 3.3 V; header pin 32 is the board 3.3 V
+supply, not a signal. PB1 is the emergency stop.
+
+| Board LED | Meaning |
+|---|---|
+| LED1 | reset released |
+| LED2 | IRQ/data available |
+| LED3 | lane0 running |
+| LED4 | lane1 running |
+| LED5 | trace full |
+| LED6 | fault |
+| LED7 | external SPI mode |
+| LED8 | autonomous initial load completed |
+
+## Upload new protocols without an FPGA rebuild
+
+Hold SW8 ON, turn SW1 ON, then turn SW8 OFF. The autonomous loader is
+disconnected. Connect an external 3.3 V mode-0 SPI host to HEADER-1:
+
+| Header pin | FPGA pin | Function |
+|---|---|---|
+| 9 | 86 | host SCLK |
+| 10 | 87 | host MOSI |
+| 11 | 88 | host CS_n |
+| 12 | 89 | host MISO |
+| 31 | GND | common ground |
+
+PROTO0-7 are HEADER-1 pins 1-8, FPGA pins 75,76,77,78,79,81,84,85.
+The 50 MHz oscillator is FPGA pin 26. These pins are explicitly assigned
+in `xen10.qsf`; the project reserves unused pins as inputs with tri-state.
+The USB FT2232 JTAG connection is not assumed to expose a firmware UART or
+SPI bridge. Use the host API with an actual SPI transport on these pins.
+
+A useful board demonstration is to keep this SOF loaded while replacing
+the firmware with UART, I2C, the custom challenge protocol, and trace replay.
+Record the logic-analyzer output and the unchanged FPGA/RTL hash.

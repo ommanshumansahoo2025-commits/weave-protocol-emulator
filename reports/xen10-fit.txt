@@ -1,0 +1,18 @@
+Fitter Status : Successful - Thu Dec  3 14:47:00 2026
+Quartus Prime Version : 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+Revision Name : xen10
+Top-level Entity Name : xen10_top
+Family : MAX 10
+Device : 10M25SAE144C8G
+Timing Models : Final
+Total logic elements : 7,934 / 24,960 ( 32 % )
+    Total combinational functions : 5,719 / 24,960 ( 23 % )
+    Dedicated logic registers : 5,295 / 24,960 ( 21 % )
+Total registers : 5295
+Total pins : 30 / 101 ( 30 % )
+Total virtual pins : 0
+Total memory bits : 5,760 / 691,200 ( < 1 % )
+Embedded Multiplier 9-bit elements : 0 / 110 ( 0 % )
+Total PLLs : 0 / 1 ( 0 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0 / 1 ( 0 % )

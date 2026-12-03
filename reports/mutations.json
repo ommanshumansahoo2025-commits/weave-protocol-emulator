@@ -1,0 +1,38 @@
+[
+  {
+    "name": "short_dwell",
+    "detected": true,
+    "tests": 8,
+    "failures": 1
+  },
+  {
+    "name": "wrong_bit_order",
+    "detected": true,
+    "tests": 8,
+    "failures": 1
+  },
+  {
+    "name": "ignore_crc",
+    "detected": true,
+    "tests": 8,
+    "failures": 1
+  },
+  {
+    "name": "ignore_ownership",
+    "detected": true,
+    "tests": 8,
+    "failures": 1
+  },
+  {
+    "name": "open_drain_pushpull",
+    "detected": true,
+    "tests": 8,
+    "failures": 1
+  },
+  {
+    "name": "off_by_one_trace",
+    "detected": true,
+    "tests": 8,
+    "failures": 1
+  }
+]

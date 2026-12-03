@@ -1,0 +1,37 @@
+# JTAG controller: TCK0 TDI1 TDO2 TMS3. Shift one eight-bit DR.
+drive 8 11
+set x 4
+reset: patch 1 0 25
+patch 1 1 24
+jmp xdec reset
+patch 1 0
+patch 8 0 25
+patch 1 1 25
+patch 1 0
+patch 8 8 25
+patch 1 1 25
+patch 1 0
+patch 8 0 25
+patch 1 1 25
+patch 1 0 25
+patch 1 1 25
+patch 1 0
+pull
+set x 6
+bit: out 1 lsb pp 24
+patch 1 1
+in 2 lsb 24
+patch 1 0 24
+jmp xdec bit
+out 1 lsb pp
+patch 8 8 24
+patch 1 1
+in 2 lsb 24
+patch 1 0
+patch 1 1 25
+patch 1 0
+patch 8 0 25
+patch 1 1 25
+patch 1 0
+push
+idle: jmp always idle

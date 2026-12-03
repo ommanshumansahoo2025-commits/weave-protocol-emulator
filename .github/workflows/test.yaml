@@ -1,0 +1,30 @@
+name: verification
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install verification tools
+        run: sudo apt-get update -qq && sudo apt-get install -y iverilog verilator yosys z3
+      - run: pip install -r test/requirements.txt
+      - name: Check generated firmware
+        run: |
+          python scripts/generate_examples.py
+          git diff --exit-code -- examples fpga/demo_frames.hex fpga/demo_constants.vh
+      - run: make verify
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verification-results
+          path: |
+            test/results.xml
+            build/*results.xml
+            build/*formal*.log
+            build/*yosys.log

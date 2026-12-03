@@ -1,0 +1,20 @@
+# Example of a new protocol defined AFTER the ISA: request on UIO0 low,
+# sample bits 0,2,3, XOR with 0xA5, send eight LSB-first 7-clock symbols
+# on UIO1, finish with a 13-clock low trailer. This is not a standard bus.
+drive 2 2
+again: wait 1 0
+sample 13
+alu isr xor 165
+mov osr isr
+out 1 lsb pp 7
+out 1 lsb pp 7
+out 1 lsb pp 7
+out 1 lsb pp 7
+out 1 lsb pp 7
+out 1 lsb pp 7
+out 1 lsb pp 7
+out 1 lsb pp 7
+patch 2 0 13
+patch 2 2
+wait 1 1
+jmp always again
