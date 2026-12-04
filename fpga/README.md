@@ -4,6 +4,11 @@ Target: Altera MAX 10 **10M25SAE144C8G**, Xen-10 board. Pin mappings are from
 the supplied Xen10 User Manual, August 21, 2024, Tables 1, 2, 3, and 6.
 The supplied manual is not bundled in this source repository.
 
+[Download the Xen-10 programming files](prebuilt/weave-xen10.zip) for the
+10M25SAE144C8G. The ZIP contains the Quartus SOF and the SVF used for the
+USB board test. For the onboard FT2232, extract the SVF and follow the
+USB-only hardware check below.
+
 ## Build
 
 Open `xen10.qpf` with Quartus Prime Lite including MAX 10 support, then run
