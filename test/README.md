@@ -1,47 +1,24 @@
-# Sample testbench for a Tiny Tapeout project
+# Weave pad-level tests
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+Eight cocotb tests exercise the host loader, UART, all four SPI modes, I2C,
+trace replay, two-engine coordination, a custom protocol, and a JTAG scan.
+The same Python tests run against RTL and the routed ASIC netlist. The
+[verification write-up](../verification/README.md) describes their scope.
 
-## Setting up
+From the repository root, use Python 3.11, the packages in
+`test/requirements.txt`, Icarus Verilog and Make. Run the RTL suite with
+`make rtl`. The results are in `test/results.xml`.
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
-
-```sh
-make -B
-```
-
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
+For a local gate-level run, extract the official `tt_submission` archive
+and copy `tt_submission/tt_um_weave.v` to `test/gate_level_netlist.v`.
+Point `PDK_ROOT` at the installation containing `ihp-sg13cmos5l` for the
+revision in [the ASIC report](../reports/asic.json). Run from the project root:
 
 ```sh
-make -B GATES=yes
+make -C test GATES=yes
+python scripts/check_results.py test/results.xml
 ```
 
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+Open the pad-level waveform with `gtkwave test/tb.fst` or `surfer test/tb.fst`.
+The [official workflow](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
+provides the gate-level test results and waveform in the `gatelevel_test_results` artifact.

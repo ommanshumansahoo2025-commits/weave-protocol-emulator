@@ -22,6 +22,14 @@ shift register, send seven-clock symbols, and emit a thirteen-clock trailer.
 The test loads this program through the same serial loader and checks its
 resulting data and timing. There is no corresponding hardwired protocol block.
 
+![Custom protocol response on the routed netlist](challenge-waveform.svg)
+
+The figure uses pad transitions from the official functional gate-level
+waveform. For masked input `0x0C`, the program computes `0xA9` and sends it
+least-significant bit first. At 50 MHz, each symbol spans 140 ns. The low
+trailer spans 260 ns. The [stored transitions](../reports/challenge-trace.json)
+give the exact time origin in the archived FST waveform.
+
 The second experiment starts with observation. A recorder captures triggered
 pin transitions with elapsed-clock information. Host software compiles them
 into DRIVE and NOP instructions, splitting long holds and rejecting traces
@@ -63,8 +71,17 @@ mutations and implementation checks provide additional evidence.
 The first version uses standard-cell program and trace memories to keep the
 physical integration straightforward. Writable stores cost area and read mux
 delay. An SRAM version could improve density but adds macro integration and
-power verification work. The target is an 8x4 CMOS5L tile allocation at 50 MHz;
-actual physical area/timing and sign-off status belong in the recorded reports.
+power verification work. The routed 8x4 CMOS5L layout reached 73.91%
+standard-cell utilization. The official flow
+reported zero final routing DRC and LVS errors. At the 20 ns clock period,
+worst setup slack was +2.633 ns and worst hold slack was +0.126 ns across
+fast, typical and slow corners. All ten prechecks and eight functional
+gate-level tests passed on the same layout revision.
+
+The final flow metrics also report 348 max-slew, 197 max-capacitance and
+473 max-fanout violations in their aggregate fields. The required checks
+passed with these electrical warnings. Each corner's measurements are in
+the [raw metrics](../reports/asic-metrics.csv).
 
 The ISA supports further firmware development within memory, clock, pin and
 queue constraints. This entry does not claim verified USB, Ethernet, CAN,

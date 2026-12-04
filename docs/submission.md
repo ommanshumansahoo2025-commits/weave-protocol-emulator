@@ -14,11 +14,22 @@ Deadline: January 18, 2027, 23:59 Anywhere on Earth, which is January 19,
 - Describe AI use accurately. A video is optional and would strengthen the
   flexibility demonstration if it shows firmware changing on the same device.
 
-The official page did not yet provide a final submission form when this
-project was started on December 3, 2026. Creating/pushing a repository is
-preparation, not a completed competition submission.
+As of December 4, 2026, the organizers say the final submission form will
+appear closer to the deadline. Submission remains open as an action for the
+entrant once that form is available.
 
-## Evidence to attach
+## Confirmed submission package
+
+The [public repository](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator)
+contains the sources, assembler, examples and verification write-up. The
+[official workflow](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
+produced the `tt_submission` layout archive from `8c5e4375db49aa617a42308c3c94e2146ffddd13`.
+Its three jobs passed. The [ASIC report](../reports/asic.json) records
+archive and GDS checksums, 10 prechecks, 8 gate-level tests, timing
+and electrical warnings. Subsequent changes to the verification harness
+and documentation preserve the hardened Verilog.
+
+## Optional demonstration material
 
 `reports/status.json` records actual tool results and source hashes.
 Keep the full build/precheck artifacts from GitHub Actions. Add physical
@@ -36,8 +47,5 @@ A short demonstration sequence:
 
 ## Final gates
 
-Check the latest recorded status for layout, timing, DRC/LVS, precheck,
-gate-level simulation, hardware measurements, and publication. Resolve every
-required implementation failure before describing the entry as ready to
-tape out. Complete the final organizer submission form when it becomes
-available; do not substitute the optional update sign-up form for entry.
+Enter the public repository URL in the organizer's final submission form
+once it opens. Keep the workflow link and layout archive with the entry.

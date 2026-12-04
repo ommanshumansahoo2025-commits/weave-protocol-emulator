@@ -7,9 +7,11 @@ timeouts, arithmetic, and inter-engine events. A triggered recorder captures
 pin transitions; the host compiles them back into cycle-timed firmware,
 optionally changing data to inject a fault.
 
-**Current evidence is recorded in [reports/status.json](reports/status.json).**
-The evidence distinguishes RTL simulation, FPGA compilation, physical
-verification, and tests that still require hardware.
+**The 8x4 CMOS5L layout passed all 10 Tiny Tapeout prechecks and all 8
+gate-level tests.** At 50 MHz, the worst post-route setup slack was +2.633 ns
+and the worst hold slack was +0.126 ns. A Xen-10 FPGA also ran SPI and UART
+concurrently. See the [official build](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
+and [measured results](reports/status.json).
 
 ## What demonstrates flexibility?
 
@@ -19,6 +21,13 @@ request/response data protocol. The custom protocol samples input data, XORs
 it, moves the result to a shift register, and transmits seven-clock symbols
 with a thirteen-clock trailer. All that behavior comes from uploaded
 instructions in `examples/custom_challenge.wv`.
+
+![Gate-level trace showing the custom response, eight seven-clock symbols and a thirteen-clock trailer](docs/challenge-waveform.svg)
+
+In the official gate-level run, the host uploaded the program, asserted the
+request and received `0xA9` for masked input `0x0C`. The final low interval
+lasted 260 ns. See the [assembly](examples/custom_challenge.wv),
+[test](test/test_weave.py) and [trace timestamps](reports/challenge-trace.json).
 
 The trace-to-replay test captures a waveform, compiles a new program, reloads
 the chip over its serial host interface, and checks transition intervals.

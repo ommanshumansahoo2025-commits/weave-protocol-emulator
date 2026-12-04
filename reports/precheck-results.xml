@@ -1,0 +1,14 @@
+<testsuites>
+  <testsuite name="Tiny Tapeout Prechecks">
+    <testcase name="KLayout pin label overlapping drawing" time="1.87" />
+    <testcase name="KLayout SG13CMOS5L DRC" time="3201.9" />
+    <testcase name="KLayout zero area" time="4.9" />
+    <testcase name="KLayout Checks" time="0.27" />
+    <testcase name="Pin check" time="0.49" />
+    <testcase name="Boundary check" time="0.43" />
+    <testcase name="Layer check" time="0.33" />
+    <testcase name="Cell name check" time="0.18" />
+    <testcase name="Analog pin check" time="0.0" />
+    <testcase name="Verilog syntax check" time="19.28" />
+  </testsuite>
+</testsuites>

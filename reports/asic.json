@@ -1,0 +1,32 @@
+{
+  "state": "pass",
+  "gds": true,
+  "precheck": true,
+  "gate_level_simulation": true,
+  "workflow": "https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041",
+  "hardened_commit": "8c5e4375db49aa617a42308c3c94e2146ffddd13",
+  "pdk": "ihp-sg13cmos5l",
+  "pdk_commit": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "librelane": "3.1.0.dev4",
+  "precheck_cases": 10,
+  "gate_level_cases": 8,
+  "gds_sha256": "e0d5f2a17502cc8eb196bba88f7230d979a0e50ebe13f101b92fa27f043ede5c",
+  "submission_archive_sha256": "757bf9b3ee0938749fe51f3da7610134a0b96f0f96f91b288b236437d70c1d0f",
+  "clock_period_ns": 20.0,
+  "die_bbox_um": [
+    0.0,
+    0.0,
+    1724.16,
+    710.64
+  ],
+  "standard_cell_utilization": 0.739082,
+  "worst_setup_slack_ns": 2.6327261116358147,
+  "worst_hold_slack_ns": 0.12572526708913614,
+  "routing_drc_errors": 0,
+  "lvs_errors": 0,
+  "reported_electrical_limits": {
+    "slew": 348,
+    "cap": 197,
+    "fanout": 473
+  }
+}
