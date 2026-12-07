@@ -31,7 +31,7 @@ one edge.
 ## Trace and replay
 
 The recorder observes synchronized pad inputs. An equality trigger starts
-capture; mask zero triggers immediately. A change mask selects recorded pins.
+capture; mask zero triggers capture on the clock after the recorder is armed. A change mask selects recorded pins.
 
 | Bits | Meaning |
 |---|---|

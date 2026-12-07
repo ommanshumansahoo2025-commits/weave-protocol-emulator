@@ -65,3 +65,44 @@ reduce that risk without eliminating it. Physical I/O timing, analog effects,
 metastability probability, real devices, oscillator accuracy, and board wiring
 still require hardware measurement. A functional gate-level simulation has
 no claim to include extracted delay unless explicitly identified as such.
+
+
+## Reproduce the submission evidence
+
+Use Python 3.11 and the pinned requirements in `test/requirements.txt`. The
+default system Python on a recent distribution may be newer than cocotb
+supports; do not force an unsupported interpreter version.
+
+`make verify` now also checks that all five production RTL files match the
+recorded hardened-source hashes and that all nine checked-in firmware images
+can be reproduced by the assembler. `make unit` includes negative checks that
+deliberately change source, firmware and layout evidence in temporary copies;
+the evidence checker must reject each altered copy.
+
+The differential engine regression runs four fixed seeds: `0x57564153`,
+`0x00000001`, `0xDEADBEEF`, and `0xFFFFFFFF`. Each seed runs 205 programs,
+for 820 programs in total. The seed is included in each test case name and
+the log so any failure can be reproduced. This broadens sampled coverage;
+it does not constitute a proof of the whole engine.
+
+To additionally check the original layout ZIP, run:
+
+```sh
+python scripts/check_evidence.py --archive /path/to/weave-tt-submission.zip
+```
+
+This verifies the ZIP checksum, its member integrity, and the contained GDS
+checksum against the recorded manifest. With no `--archive`, the output
+explicitly marks that archive check as unperformed. Matching a manifest proves
+artifact identity, not that physical sign-off has been rerun. Keep the linked
+official hardening, precheck and gate-level workflow evidence with the entry.
+
+
+The host test suite also compiles the production `weave_spi.v` module with
+Icarus and drives its real serial pins. It checks 1,256 valid host-generated
+CRC frames, 1,256 frames with a flipped CRC bit, and all 64 single-bit
+corruptions of a reference frame. Every frame must produce exactly one
+acceptance or rejection, and accepted request data must match. This exercises
+the actual RTL CRC and framing logic, rather than a Python transcription of
+the hardware algorithm. It is sampled functional evidence, not formal
+equivalence or a physical SPI measurement.

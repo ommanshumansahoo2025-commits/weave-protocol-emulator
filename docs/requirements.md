@@ -29,7 +29,7 @@ This audit distinguishes implementation from completed submission evidence.
 | Custom SDC must replace all constraints if used | Uses template ASIC clock/I/O constraints; separate FPGA SDC | No custom ASIC SDC |
 | No fixed protocol speed requirements | UART ~115200, SPI 500 kHz, conservative standard-mode I2C | RTL measurements documented |
 | Concurrent protocols/controller+target roles are pluses | Concurrent SPI/UART FPGA wrapper simulated; UART TX/RX, SPI/I2C controller | Partial optional coverage |
-| Public repository with RTL/tests | Public source, examples, tests and reports in the linked repository | Published |
+| Public repository with RTL/tests | Source, examples, tests and reports are in the linked repository | Make public before submission |
 | Passing GDS through Tiny Tapeout flow | Routed GDS, zero final routing DRC and LVS errors | Passed |
 | Passing Tiny Tapeout precheck | Official KLayout CMOS5L DRC and nine other checks | 10/10 passed |
 | Gate-level simulation strongly recommended | Pad-level protocol suite on the official netlist | 8/8 passed |

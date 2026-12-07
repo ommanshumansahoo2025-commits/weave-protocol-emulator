@@ -4,8 +4,9 @@ from cocotb.triggers import Timer
 from model import Engine
 
 @cocotb.test()
-async def differential_random_programs(d):
-    rng=random.Random(0x57564153)
+@cocotb.parametrize(seed=[0x57564153, 0x1, 0xDEADBEEF, 0xFFFFFFFF])
+async def differential_random_programs(d, seed):
+    rng=random.Random(seed)
     def put(**values):
         for name,value in values.items(): getattr(d,name).value=value
     async def edge():
@@ -56,4 +57,4 @@ async def differential_random_programs(d):
             compared+=1
             if not model.running: break
         put(stop=1); await edge(); put(stop=0)
-    d._log.info("Compared %d engine cycles across 205 programs; seed 0x57564153",compared)
+    d._log.info("Compared %d engine cycles across 205 programs; seed 0x%08x",compared,seed)

@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-07",
+  "scope": "Local regression rerun and strengthened verification; no new ASIC hardening or physical-board capture",
+  "baseline_make_verify": {
+    "exit_code": 0,
+    "host_tool_tests": 24,
+    "engine_programs": 205,
+    "engine_cycles": 26878,
+    "rtl_tests": 8,
+    "fpga_simulation_tests": 1,
+    "fifo_formal": "passed",
+    "verilator_lint": "passed"
+  },
+  "expanded_host_and_evidence_tests": {
+    "tests": 29,
+    "failures": 0,
+    "command": "python -m pytest verification/test_tools.py verification/test_evidence.py verification/test_spi_crc.py -q",
+    "details": "24 host/assembler tests, 4 evidence-identity tests, and 1 test driving production SPI RTL"
+  },
+  "expanded_engine": {
+    "tests": 4,
+    "failures": 0,
+    "seeds": [
+      "0x57564153",
+      "0x00000001",
+      "0xDEADBEEF",
+      "0xFFFFFFFF"
+    ],
+    "programs": 820,
+    "cycles": 107207
+  },
+  "rtl": {
+    "tests": 8,
+    "failures": 0
+  },
+  "fpga_simulation": {
+    "tests": 1,
+    "failures": 0
+  },
+  "evidence_identity": {
+    "scope": "Recorded evidence identity, not new hardening or sign-off",
+    "rtl": {
+      "tt_um_weave.v": {
+        "sha256": "08674f487fa606ce8387c91365daf2380ebfb0b2002d2a142f80655f222dfaf5",
+        "matches": true
+      },
+      "weave_engine.v": {
+        "sha256": "484a9d7e6751bb7f03c9235c2708f6ba752bcc32a4f1d2089425fac10aef3852",
+        "matches": true
+      },
+      "weave_fifo.v": {
+        "sha256": "755e69b1a5d93c04a2b357e5c1bcf828632a9b0d93c0832d029a3a60513d0e21",
+        "matches": true
+      },
+      "weave_spi.v": {
+        "sha256": "fac154c40a3b6167ab6a6a966e8a3215134084d861ae2d4981c7de53d20cdbfd",
+        "matches": true
+      },
+      "weave_trace.v": {
+        "sha256": "4fc6552d53e98cb4b1ad5ec04a8a53e40de03e190b5ca23c01c1dd2c6637cdbb",
+        "matches": true
+      }
+    },
+    "firmware": {
+      "custom_challenge.wv": {
+        "matches": true
+      },
+      "i2c_write.wv": {
+        "matches": true
+      },
+      "jtag_dr.wv": {
+        "matches": true
+      },
+      "spi_mode0.wv": {
+        "matches": true
+      },
+      "spi_mode1.wv": {
+        "matches": true
+      },
+      "spi_mode2.wv": {
+        "matches": true
+      },
+      "spi_mode3.wv": {
+        "matches": true
+      },
+      "uart_rx.wv": {
+        "matches": true
+      },
+      "uart_tx.wv": {
+        "matches": true
+      }
+    },
+    "errors": [],
+    "archive": {
+      "sha256": "757bf9b3ee0938749fe51f3da7610134a0b96f0f96f91b288b236437d70c1d0f",
+      "matches": true,
+      "corrupt_member": null,
+      "gds_sha256": "e0d5f2a17502cc8eb196bba88f7230d979a0e50ebe13f101b92fa27f043ede5c",
+      "gds_matches": true
+    },
+    "passed": true
+  },
+  "github_read_only_check": {
+    "hardened_commit": "8c5e4375db49aa617a42308c3c94e2146ffddd13",
+    "gds_run": 47081398041,
+    "gds_conclusion": "success",
+    "documentation_conclusion": "success",
+    "verification_conclusion": "cancelled"
+  },
+  "limits": [
+    "Whole design not formally proved.",
+    "Historic gate-level and physical FPGA results were inspected, not rerun on hardware.",
+    "Electrical-limit warnings remain disclosed in reports/asic.json.",
+    "Prize selection cannot be guaranteed.",
+    "Final entry form still pending on official page checked 2026-12-06."
+  ],
+  "production_spi_crc": {
+    "valid_frames_accepted": 1256,
+    "corrupt_frames_rejected": 1320,
+    "seed": "0x57564153",
+    "method": "Icarus simulation of production weave_spi.v through external serial pins",
+    "crc_bypass_mutation": {
+      "mutation": "bypass production RTL CRC comparison",
+      "expected": "behavioral test failure, not compile error",
+      "exit_code": 1,
+      "detected": true,
+      "original_rtl_modified": false
+    },
+    "scope": "sampled RTL functional check, not formal equivalence or physical measurement"
+  },
+  "historical_mutations": {
+    "detected": 6,
+    "date": "2026-12-03",
+    "scope": "recorded results from the earlier verification run"
+  }
+}

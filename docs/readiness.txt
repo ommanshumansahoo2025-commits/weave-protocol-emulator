@@ -1,0 +1,63 @@
+Weave submission readiness — checked 7 December 2026
+
+No critical RTL bugs were found in the reviewed and exercised cases. The
+verification evidence supports the demonstrated behavior; it does not prove
+the whole chip correct or guarantee a prize.
+
+Current local verification
+- Baseline make verify passed: 24 host-tool checks, one differential engine
+  run, all 8 pad-level RTL tests, FPGA wrapper simulation, FIFO bounded/cover/
+  occupancy-induction checks, and Verilator lint.
+- The extended engine regression passed four fixed seeds: 820 programs and
+  107,207 compared engine cycles.
+- The current unit target passed 29 tests: 24 host/assembler checks, four
+  evidence-integrity checks, and one production-RTL SPI CRC test.
+- The SPI test accepted 1,256 valid host-generated frames and rejected 1,320
+  corrupted frames. A separate CRC-bypass mutant failed for the expected
+  behavioral reason. No production RTL was edited for that experiment.
+- Five RTL hashes, all nine firmware images, the original layout ZIP and its
+  contained GDS match the recorded evidence. The official hardened-commit GDS
+  workflow was independently read as successful. Its verification workflow
+  was cancelled; do not describe every CI workflow as passing.
+
+Changes in this package
+- Four-seed engine regression and reproducible seed names/logs.
+- make evidence: source and firmware identity, optional ZIP/GDS verification.
+- Negative tests reject changed source, firmware, and layout artifacts.
+- A direct production-RTL CRC test, rather than a Python transcription of it.
+- Trace documentation specifies capture on the clock after arming when the
+  trigger mask is zero.
+- Fresh scoped evidence is in reports/review-verification.json. The baseline
+  suite and changed verification targets were run separately; no fresh full
+  hardening or physical sign-off is implied.
+
+Readiness and strongest remaining improvements
+The core submission materials exist: programmable RTL, examples, toolchain,
+architecture/ISA/host documentation, verification write-up, and recorded
+passing Tiny Tapeout hardening/precheck/functional gate-level evidence.
+The official page still says its final entry form will be added closer to
+the deadline. The final submission has not been made. The repository is private and must
+be made public before submitting its URL.
+
+A video is optional, not an eligibility blocker. The strongest remaining
+demonstration improvement is a short recording that shows one unchanged
+hardware image loading UART/SPI, I2C/JTAG, then an unfamiliar firmware-only
+protocol, followed by trace/replay and fault injection. For physical claims,
+capture and decode actual payloads and bit periods. Existing FPGA captures
+only prove startup/activity; they are not physical protocol timing evidence.
+
+Required remaining entrant action: use the organizer's final submission
+form when available, by 18 January 2027 at 23:59 AoE. Confirm current rules
+and supply your own entrant/contact details at submission time.
+
+Keep the recorded electrical-limit warnings visible (348 slew, 197
+capacitance, 473 fanout aggregate fields). Prechecks passed, but these counts
+do not establish every individual electrical path clean. Whole-chip formal
+proof and delay-annotated gate-level simulation are not claimed. The six
+existing mutation results are historical; only the new CRC-bypass mutation
+was independently injected and checked during this pass.
+
+Official rules:
+https://blog.janestreet.com/protocol-emulator-asic-competition/
+Hardened GDS workflow:
+https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-07",
   "repository": "https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator",
   "rtl": {
     "state": "pass",
@@ -8,11 +8,17 @@
   },
   "engine": {
     "state": "pass",
-    "tests": 1,
+    "tests": 4,
     "failures": 0,
-    "cycles": 26878,
-    "programs": 205,
-    "seed": "0x57564153"
+    "cycles": 107207,
+    "programs": 820,
+    "seed": "0x57564153",
+    "seeds": [
+      "0x57564153",
+      "0x00000001",
+      "0xDEADBEEF",
+      "0xFFFFFFFF"
+    ]
   },
   "fpga_simulation": {
     "state": "pass",
@@ -34,7 +40,8 @@
   "mutations": {
     "state": "pass",
     "detected": 6,
-    "total": 6
+    "total": 6,
+    "evidence_date": "2026-12-03"
   },
   "quartus": {
     "state": "pass",
@@ -60,7 +67,8 @@
   },
   "host_tool_tests": {
     "state": "pass",
-    "tests": 24
+    "tests": 29,
+    "scope": "24 host/assembler, 4 evidence integrity, 1 production SPI RTL CRC"
   },
   "asic": {
     "state": "pass",
@@ -93,5 +101,20 @@
       "cap": 197,
       "fanout": 473
     }
-  }
+  },
+  "spi_crc_rtl": {
+    "valid_frames_accepted": 1256,
+    "corrupt_frames_rejected": 1320,
+    "seed": "0x57564153",
+    "method": "Icarus simulation of production weave_spi.v through external serial pins",
+    "crc_bypass_mutation": {
+      "mutation": "bypass production RTL CRC comparison",
+      "expected": "behavioral test failure, not compile error",
+      "exit_code": 1,
+      "detected": true,
+      "original_rtl_modified": false
+    },
+    "scope": "sampled RTL functional check, not formal equivalence or physical measurement"
+  },
+  "review_results": "review-verification.json"
 }

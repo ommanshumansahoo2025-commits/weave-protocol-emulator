@@ -20,8 +20,9 @@ entrant once that form is available.
 
 ## Confirmed submission package
 
-The [public repository](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator)
-contains the sources, assembler, examples and verification write-up. The
+The [repository](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator)
+contains the sources, assembler, examples and verification write-up. Make
+the repository public before submitting its URL. The
 [official workflow](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
 produced the `tt_submission` layout archive from `8c5e4375db49aa617a42308c3c94e2146ffddd13`.
 Its three jobs passed. The [ASIC report](../reports/asic.json) records
