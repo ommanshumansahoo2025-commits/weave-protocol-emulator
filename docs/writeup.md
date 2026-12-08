@@ -1,10 +1,6 @@
-# Weave: one instruction set, two timing engines, observable behavior
+# Designing Weave
 
-Weave's design question is how to make a small protocol emulator useful when
-the next protocol is unknown. Two engine programs control values and output
-enables independently; they sample synchronized pins, branch on conditions,
-move and transform bytes, wait on inputs, exchange events, and communicate
-with the host through byte queues. No instruction is named after a protocol.
+The question I started with was simple. If someone handed me a timing diagram after the chip came back from fabrication, could I implement it by writing firmware? That shaped the instruction set. A program can drive a pin, release it, sample an input or wait for a pin level. It can also specify how many clocks to hold an output before moving on.
 
 Each engine has 64 writable instruction words. These are intentionally small
 programs rather than large protocol stacks. Atomic value/direction updates,
@@ -45,26 +41,11 @@ events to coordinate a custom pulse exchange. Disjoint output ownership and
 shared input visibility make these patterns explicit rather than relying on
 software conventions about which engine may drive a wire.
 
-## Verification that checks the verification
+## How I checked the design
 
-The implementation is checked at several abstraction levels. An executable
-Python specification predicts engine state and observable effects for seeded
-random programs. Pad-level tests use only the externally available loader and
-pin interface, and measure output timing rather than trusting register values.
-Formal FIFO checks separately cover occupancy, ordering over a bounded window,
-and a reachable full-queue replacement case.
+I wanted to catch two different mistakes. An instruction might update the wrong register, or it might produce the right byte one clock late. The Python model checks engine state cycle by cycle on seeded random programs. The protocol tests load firmware through the serial interface and check what a receiver would see at the pins.
 
-The verification flow also checks its own sensitivity. Six deliberate RTL
-defects alter exact dwell timing, bit order, CRC acceptance, pin ownership,
-open-drain behavior, and trace intervals. Every selected defect must be caught
-by its associated black-box test. The formal flow checks that properties
-survive export: newer Yosys `$check` handling must be lowered correctly before
-SMT output, and a solver success with no exported properties is rejected.
-
-This is evidence for particular behaviors, not a claim of complete correctness.
-The full design is not formally proved. The model and RTL were both assisted
-by AI, so agreement alone is insufficient; protocol-level tests, measurements,
-mutations and implementation checks provide additional evidence.
+To check the tests themselves, I used six deliberately broken copies of the RTL. One reversed the bit order. Another changed the time a pin held its value. The suite caught all six, including faults in CRC handling, output ownership, open-drain signaling and trace timing. For the FIFOs, formal checks cover occupancy and bounded ordering. The proof script also checks that Yosys exported the assertions before accepting a solver result.
 
 ## Implementation tradeoffs and limitations
 
@@ -98,9 +79,8 @@ stayed low, and all four observed protocol outputs changed level. The
 asynchronous scan did not measure bit timing or decode traffic.
 See the [board measurements](../reports/xen10-board.json).
 
-## AI assistance disclosure
+## AI assistance declaration
 
-AI tools assisted development, test generation, and documentation. The RTL and
-reference model share that development context. Independent protocol checks,
-formal properties, mutation tests, and the physical FPGA measurements provide
-additional validation.
+I used AI assistance throughout development, including the RTL, assembler, firmware examples, verification code and documentation. Two critical tasks were building the Python reference model and debugging the FIFO proof so that its assertions reached the solver. I also used AI help to run the FPGA and ASIC tools and interpret their reports.
+
+Because AI contributed to both the RTL and the model, they could share the same mistake. The pad-level protocol tests, deliberate RTL mutations, gate-level waveform and Xen-10 pin measurements gave me other ways to check the design. The repository includes the results so others can inspect those checks for themselves.

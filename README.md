@@ -1,11 +1,8 @@
-# Weave: program the pins, measure the result
+# Weave protocol emulator
 
-Weave is an open-source protocol-emulator ASIC entry for the Jane Street
-competition. Two programmable engines share eight digital pins. Firmware
-defines pin values, output enables, sampling, branches, byte queues, waits,
-timeouts, arithmetic, and inter-engine events. A triggered recorder captures
-pin transitions; the host compiles them back into cycle-timed firmware,
-optionally changing data to inject a fault.
+For the Jane Street ASIC competition, I wanted a chip that could handle a protocol I hadn't thought of when the hardware was designed. In Weave, I can change what happens on the pins by uploading a short program over SPI. Two engines share eight pins, so one can send a UART byte while the other clocks an SPI transfer.
+
+I also wanted to replay a signal captured during debugging. Weave records when its inputs change. The host turns those transitions into a program that drives the pins with the same spacing, and I can edit a value to see how a receiver responds.
 
 **The 8x4 CMOS5L layout passed all 10 Tiny Tapeout prechecks and all 8
 gate-level tests.** At 50 MHz, the worst post-route setup slack was +2.633 ns
@@ -13,14 +10,9 @@ and the worst hold slack was +0.126 ns. A Xen-10 FPGA also ran SPI and UART
 concurrently. See the [official build](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
 and [measured results](reports/status.json).
 
-## What demonstrates flexibility?
+## Trying a new protocol
 
-The same RTL runs UART TX/RX, SPI modes 0-3, an I2C controller with open-drain
-signaling and clock stretching, a JTAG DR scan, and an intentionally new
-request/response data protocol. The custom protocol samples input data, XORs
-it, moves the result to a shift register, and transmits seven-clock symbols
-with a thirteen-clock trailer. All that behavior comes from uploaded
-instructions in `examples/custom_challenge.wv`.
+UART, the four SPI modes, I2C writes and JTAG scans all use the same instruction set. To test its limits, I used a request and response format with an unusual timing rule. Each bit lasts seven clocks, and the reply ends with thirteen clocks low. The example program waits for a request, samples three pins and XORs the sample with `0xA5` before shifting out the result.
 
 ![Gate-level trace showing the custom response, eight seven-clock symbols and a thirteen-clock trailer](docs/challenge-waveform.svg)
 
