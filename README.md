@@ -27,6 +27,19 @@ New programs require no RTL or FPGA bitstream change. See
 [docs/architecture.md](docs/architecture.md), [docs/isa.md](docs/isa.md),
 and [docs/host.md](docs/host.md).
 
+## Evidence from simulation, layout and hardware
+
+| Question | Recorded result | Where to look |
+|---|---|---|
+| Can firmware define a new protocol? | The same routed netlist ran the custom exchange shown above and replayed captured transition intervals. | [Gate-level tests](reports/gate-results.xml) |
+| How thoroughly was the engine exercised? | Across four random seeds, the RTL and Python model agreed over 820 programs and 107,207 engine cycles. Six deliberately introduced RTL defects were caught by the tests. | [Regression results](reports/review-verification.json) · [Mutation results](reports/mutations.json) |
+| Did the design fit and meet timing? | The routed 8×4 design met the 20 ns clock constraint. Routing DRC and LVS reported zero errors. The flow also reported slew, capacitance and fanout warnings. | [ASIC measurements](reports/asic.json) |
+| What ran on the college board? | On the Xen-10, 512 boundary-scan samples showed both engines running and activity on SPI and UART. The scan checked pin levels. The gate-level tests checked payloads and timing. | [Board measurements](reports/xen10-board.json) |
+
+For the reasoning behind the design choices, including where I used AI assistance, see the [technical write-up](docs/writeup.md).
+
+## Hardware resources
+
 | Resource | Implementation |
 |---|---|
 | Engines | 2 independent sequencers, one instruction action per clock |
