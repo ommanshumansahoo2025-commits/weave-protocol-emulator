@@ -1,10 +1,11 @@
-# Competition requirement audit
+# Design requirements and evidence
 
 Source: Jane Street competition announcement and FAQ, checked December 4, 2026.
 https://blog.janestreet.com/protocol-emulator-asic-competition/
 
-This audit distinguishes implementation from completed submission evidence.
-`reports/status.json` records the latest actual runs.
+I used the competition brief to decide what the chip needed to demonstrate.
+The table connects each technical requirement to its implementation or test.
+The [write-up](writeup.md) explains the reasoning behind these choices.
 
 | Rule or FAQ item | Project evidence | Status |
 |---|---|---|
@@ -29,17 +30,12 @@ This audit distinguishes implementation from completed submission evidence.
 | Custom SDC must replace all constraints if used | Uses template ASIC clock/I/O constraints; separate FPGA SDC | No custom ASIC SDC |
 | No fixed protocol speed requirements | UART ~115200, SPI 500 kHz, conservative standard-mode I2C | RTL measurements documented |
 | Concurrent protocols/controller+target roles are pluses | Concurrent SPI/UART FPGA wrapper simulated; UART TX/RX, SPI/I2C controller | Partial optional coverage |
-| Public repository with RTL/tests | Source, examples, tests and reports are in the linked repository | Make public before submission |
 | Passing GDS through Tiny Tapeout flow | Routed GDS, zero final routing DRC and LVS errors | Passed |
 | Passing Tiny Tapeout precheck | Official KLayout CMOS5L DRC and nine other checks | 10/10 passed |
 | Gate-level simulation strongly recommended | Pad-level protocol suite on the official netlist | 8/8 passed |
 | Architecture and instruction-set documentation | `docs/architecture.md`, `docs/isa.md`, `docs/host.md` | Written |
 | Verification methodology write-up | `verification/README.md`, `docs/writeup.md`, recorded results | Written |
-| AI tools allowed; describe their use | Brief factual AI disclosure in write-up | Included |
-| Teams optional; one entry per team | One project in the user's repository | Prepared; team/contact details user-owned |
-| Deadline January 18, 2027 23:59 AoE | `docs/submission.md`; IST conversion included | Final submission still needed |
-| Final submission via organizer form | Announcement had no final form on audit date | Await organizer form |
-| Video/demo optional | Xen-10 configured over USB. 512 JTAG samples checked startup and protocol pin activity | Physical smoke test passed. Payload and timing capture remains open |
+| AI tools allowed; describe their use | First-person declaration with the development and verification tasks described | Included |
 
 The [official GDS, precheck and gate-level run](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
 identifies the hardened source revision. The [ASIC metrics](../reports/asic.json)

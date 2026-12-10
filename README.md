@@ -95,7 +95,7 @@ chip select, MOSI and UART TX. Payloads and bit times were tested in simulation.
 See the [measured pin counts](reports/xen10-board.json) and
 [board setup](fpga/README.md).
 
-## ASIC build and submission
+## ASIC implementation
 
 The project starts from the official Tiny Tapeout IHP template. The GDS and
 precheck workflow targets `ihp-sg13cmos5l` with `tt-gds-action@ttihp27a`, followed
@@ -104,7 +104,7 @@ by gate-level simulation. Consult the
 for build and precheck results.
 
 See [docs/requirements.md](docs/requirements.md) for the requirement audit,
-[docs/submission.md](docs/submission.md) for remaining gates, and
+[docs/submission.md](docs/submission.md) for the source revision and evidence package, and
 [docs/writeup.md](docs/writeup.md) for the technical narrative and development
 disclosure.
 License: Apache-2.0; the Tiny Tapeout template's license is retained.

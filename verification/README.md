@@ -1,9 +1,12 @@
-# Verification evidence and boundaries
+# How I checked Weave
 
-The check results and source hashes live in `reports/`. A passing source-level
-test is distinct from a passing ASIC layout/precheck or an observed board demo.
+I wanted to check both the data a program produces and the clock at which it
+changes a pin. The engine model checks internal state cycle by cycle. The
+protocol tests check behavior through the loading interface and the pins.
+The reports link those checks to the source, firmware and layout revisions.
+[Regression record](../reports/review-verification.json)
 
-## Layers
+## What each check exercises
 
 1. **Software checks.** Assemble every supplied program and reproduce its hex
    image. Reject invalid operands, labels, oversized programs, and durations.
@@ -40,7 +43,7 @@ test is distinct from a passing ASIC layout/precheck or an observed board demo.
    and trace interval counting. The corresponding black-box tests must fail.
    Compile errors do not count as detection. These six selected mutations
    assess sensitivity to specific defects; they are not a general coverage
-   percentage or proof that every remaining defect will be detected.
+   percentage or exhaustive proof of correctness.
 7. **Implementation.** Strict Verilator lint, Yosys synthesis, Quartus mapping,
    fitting and timing, then the official Tiny Tapeout CMOS5L flow, precheck,
    and gate-level simulation. See recorded reports for which stages finished.
@@ -56,15 +59,15 @@ python scripts/mutation_check.py --work /tmp/weave-mutations
 The production RTL is never edited by this script. The result JSON records
 each mutation separately.
 
-## Trust and remaining limits
+## Scope of the measurements
 
 AI assisted both implementation and the executable model. Their common origin
 can produce shared assumptions. Pad-level protocol tests, cycle measurements,
 formal FIFO properties, deliberate mutations, and real implementation tools
-reduce that risk without eliminating it. Physical I/O timing, analog effects,
-metastability probability, real devices, oscillator accuracy, and board wiring
-still require hardware measurement. A functional gate-level simulation has
-no claim to include extracted delay unless explicitly identified as such.
+provide additional checks. The physical board scan records digital levels.
+The gate-level run uses functional cell models. Pad delays, analog rise
+times, oscillator accuracy and metastability behavior belong to physical
+measurements with an appropriate time reference.
 
 
 ## Reproduce the submission evidence
@@ -73,7 +76,7 @@ Use Python 3.11 and the pinned requirements in `test/requirements.txt`. The
 default system Python on a recent distribution may be newer than cocotb
 supports; do not force an unsupported interpreter version.
 
-`make verify` now also checks that all five production RTL files match the
+`make verify` also checks that all five production RTL files match the
 recorded hardened-source hashes and that all nine checked-in firmware images
 can be reproduced by the assembler. `make unit` includes negative checks that
 deliberately change source, firmware and layout evidence in temporary copies;

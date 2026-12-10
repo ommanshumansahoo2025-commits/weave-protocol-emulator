@@ -1,63 +1,55 @@
-Weave submission readiness — checked 7 December 2026
+Weave engineering record
+Documentation revised 10 December 2026
 
-No critical RTL bugs were found in the reviewed and exercised cases. The
-verification evidence supports the demonstrated behavior; it does not prove
-the whole chip correct or guarantee a prize.
+I built Weave to describe pin behavior in firmware. Two engines execute the
+same instruction set, with separate programs and disjoint output ownership.
+The examples cover UART, SPI, I2C writes, a JTAG DR scan and a custom request
+and response. A trace recorder also captures input changes for firmware replay.
 
-Current local verification
-- Baseline make verify passed: 24 host-tool checks, one differential engine
-  run, all 8 pad-level RTL tests, FPGA wrapper simulation, FIFO bounded/cover/
-  occupancy-induction checks, and Verilator lint.
-- The extended engine regression passed four fixed seeds: 820 programs and
-  107,207 compared engine cycles.
-- The current unit target passed 29 tests: 24 host/assembler checks, four
-  evidence-integrity checks, and one production-RTL SPI CRC test.
-- The SPI test accepted 1,256 valid host-generated frames and rejected 1,320
-  corrupted frames. A separate CRC-bypass mutant failed for the expected
-  behavioral reason. No production RTL was edited for that experiment.
-- Five RTL hashes, all nine firmware images, the original layout ZIP and its
-  contained GDS match the recorded evidence. The official hardened-commit GDS
-  workflow was independently read as successful. Its verification workflow
-  was cancelled; do not describe every CI workflow as passing.
+Simulation results
 
-Changes in this package
-- Four-seed engine regression and reproducible seed names/logs.
-- make evidence: source and firmware identity, optional ZIP/GDS verification.
-- Negative tests reject changed source, firmware, and layout artifacts.
-- A direct production-RTL CRC test, rather than a Python transcription of it.
-- Trace documentation specifies capture on the clock after arming when the
-  trigger mask is zero.
-- Fresh scoped evidence is in reports/review-verification.json. The baseline
-  suite and changed verification targets were run separately; no fresh full
-  hardening or physical sign-off is implied.
+The December 7 regression compared the engine RTL with a Python model across
+four fixed seeds, 820 programs and 107,207 cycles. The expanded software and
+evidence suite passed 29 tests. Eight complete-chip RTL tests and the
+autonomous FPGA-wrapper test passed. FIFO checks cover bounded ordering,
+occupancy and a reachable full-queue replacement case.
 
-Readiness and strongest remaining improvements
-The core submission materials exist: programmable RTL, examples, toolchain,
-architecture/ISA/host documentation, verification write-up, and recorded
-passing Tiny Tapeout hardening/precheck/functional gate-level evidence.
-The official page still says its final entry form will be added closer to
-the deadline. The final submission has not been made. The repository is private and must
-be made public before submitting its URL.
+A direct test of the production SPI RTL accepted 1,256 valid frames and
+rejected 1,320 corrupted frames. A deliberately broken copy that bypassed
+CRC checking failed the test. An earlier six-mutation experiment exercised
+timing, bit order, ownership, open-drain behavior, CRC and trace intervals.
+The results of those two experiments have separate records.
 
-A video is optional, not an eligibility blocker. The strongest remaining
-demonstration improvement is a short recording that shows one unchanged
-hardware image loading UART/SPI, I2C/JTAG, then an unfamiliar firmware-only
-protocol, followed by trace/replay and fault injection. For physical claims,
-capture and decode actual payloads and bit periods. Existing FPGA captures
-only prove startup/activity; they are not physical protocol timing evidence.
+Layout results
 
-Required remaining entrant action: use the organizer's final submission
-form when available, by 18 January 2027 at 23:59 AoE. Confirm current rules
-and supply your own entrant/contact details at submission time.
+The official Tiny Tapeout run built the 8x4 CMOS5L design, passed ten
+prechecks and passed eight functional gate-level tests. At a 20 ns clock
+period, worst post-route setup slack was +2.633 ns and hold slack was
++0.126 ns. The final routing DRC and LVS error counts were zero.
 
-Keep the recorded electrical-limit warnings visible (348 slew, 197
-capacitance, 473 fanout aggregate fields). Prechecks passed, but these counts
-do not establish every individual electrical path clean. Whole-chip formal
-proof and delay-annotated gate-level simulation are not claimed. The six
-existing mutation results are historical; only the new CRC-bypass mutation
-was independently injected and checked during this pass.
+The aggregate metrics also record 348 slew, 197 capacitance and 473 fanout
+violations. Those warnings appear in reports/asic.json alongside the
+passing flow results. Per-corner values are in reports/asic-metrics.csv.
 
-Official rules:
-https://blog.janestreet.com/protocol-emulator-asic-competition/
-Hardened GDS workflow:
-https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041
+The verification job on the original hardened commit was cancelled during
+a FIFO proof. Subsequent verification runs passed after the proof flow was
+corrected. The recorded layout and gate-level results identify their own
+source revision. Hash checks link current RTL and firmware to that evidence.
+
+Physical FPGA results
+
+On the college Xen-10, 512 boundary-scan snapshots showed both engines
+running, loader completion, a low fault signal and activity on SPI and UART
+outputs. These snapshots record digital levels. Payload decoding and bit
+intervals are checked by the RTL and functional gate-level tests.
+
+Finding the evidence
+
+README.md introduces the firmware experiment and its waveform.
+docs/writeup.md explains the design choices and AI assistance.
+docs/architecture.md describes the engines and capture logic.
+docs/isa.md documents the instruction format and timing.
+docs/host.md describes program loading, queues and capture commands.
+reports/review-verification.json records the December 7 regression.
+reports/asic.json identifies the layout, checksums and official workflow.
+reports/xen10-board.json records the physical board samples.

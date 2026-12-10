@@ -1,5 +1,7 @@
 # Weave pad-level tests
 
+I use these tests to check the behavior that a host and receiver can observe.
+Programs are uploaded through SPI before the test checks the protocol pins.
 Eight cocotb tests exercise the host loader, UART, all four SPI modes, I2C,
 trace replay, two-engine coordination, a custom protocol, and a JTAG scan.
 The same Python tests run against RTL and the routed ASIC netlist. The
@@ -12,7 +14,8 @@ From the repository root, use Python 3.11, the packages in
 For a local gate-level run, extract the official `tt_submission` archive
 and copy `tt_submission/tt_um_weave.v` to `test/gate_level_netlist.v`.
 Point `PDK_ROOT` at the installation containing `ihp-sg13cmos5l` for the
-revision in [the ASIC report](../reports/asic.json). Run from the project root:
+revision in the ASIC report. Run the following from the project root.
+[ASIC report](../reports/asic.json)
 
 ```sh
 make -C test GATES=yes

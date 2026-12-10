@@ -1,10 +1,19 @@
-# Instruction set
+# Writing a Weave program
 
-Word format: `[31:28] opcode | [27:16] timing | [15:0] operand`.
+I kept the instruction set focused on pin timing, byte transfers and short
+loops. Each engine has 64 instruction words and four eight-bit registers.
+X and Y work as counters, OSR supplies outgoing bits, and ISR collects inputs.
+
+Each 32-bit word uses `[31:28] opcode | [27:16] timing | [15:0] operand`.
+
+## Timing and assembly syntax
+
 Normal timing encodes `hold_clocks-1`. Blocking instructions encode timeout
 directly; zero means infinite. The assembler accepts decimal/hex literals,
 labels, commas or spaces, and `#` comments. Brackets below mean optional.
 Registers wrap to eight bits; PC wraps to six.
+
+## Instruction reference
 
 | Opcode | Assembly | Semantics |
 |---|---|---|
@@ -26,6 +35,8 @@ Registers wrap to eight bits; PC wraps to six.
 | D | `assert mask value [hold]` | fault 4 on masked input mismatch |
 | E | `dir mask oe [hold]` | replace selected enables; keep values |
 | F | `halt` | stop and release local output enables |
+
+## Operand encoding and bit order
 
 DRIVE/WAIT/PATCH/ASSERT/DIR put mask or OE in the high operand byte and value
 in the low byte. SAMPLE uses a low-byte mask. Unused bits are ignored.
@@ -49,3 +60,18 @@ function `[11:8]` uses 0 XOR, 1 AND, 2 OR, 3 ADD, 4 rotate right one bit,
 Default hold is one clock; default blocking timeout is infinite. To make a
 pulse exactly N clocks, follow a pin-changing instruction with hold N by the
 next pin-changing instruction: intervening events or branches also take time.
+
+## A seven-clock pulse
+
+This program drives pin 0 high for seven clocks and then low for thirteen.
+
+```text
+drive 1 1 7
+drive 0 1 13
+halt
+```
+
+At 50 MHz, those intervals last 140 ns and 260 ns. HALT then releases the pin.
+The [custom challenge](../examples/custom_challenge.wv) uses the same timing
+fields for a complete request and response. The [host guide](host.md) explains
+how to assemble and upload the program.

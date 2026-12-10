@@ -1,5 +1,10 @@
 # Xen-10 prototype
 
+I used the college Xen-10 to exercise the same core as the ASIC. An FPGA
+wrapper feeds serial commands to the host loader, loads SPI and UART
+firmware, and starts both engines. The [board record](../reports/xen10-board.json)
+contains the measured pin levels from that run.
+
 Target: Altera MAX 10 **10M25SAE144C8G**, Xen-10 board. Pin mappings are from
 the supplied Xen10 User Manual, August 21, 2024, Tables 1, 2, 3, and 6.
 The supplied manual is not bundled in this source repository.
@@ -71,9 +76,10 @@ in `xen10.qsf`; the project reserves unused pins as inputs with tri-state.
 The USB FT2232 JTAG connection is not assumed to expose a firmware UART or
 SPI bridge. Use the host API with an actual SPI transport on these pins.
 
-A useful board demonstration is to keep this SOF loaded while replacing
-the firmware with UART, I2C, the custom challenge protocol, and trace replay.
-Record the logic-analyzer output and the unchanged FPGA/RTL hash.
+In external-host mode, each new program is uploaded to the core's instruction
+store through SPI. That is the path used to change protocol behavior after
+the FPGA has been configured. The [host guide](../docs/host.md) documents
+the commands, readback and byte queues.
 
 ## Repeat the USB-only hardware check
 
@@ -83,7 +89,8 @@ Load the volatile image with `svf weave-xen10.svf stop` from a directory
 where the SVF is available, then quit. The board's UrJTAG clips input
 lines at 100 characters, so keep the SVF path short.
 
-From the repository root on Windows, run:
+From the repository root on Windows, run the following with the path to the
+board-supplied UrJTAG executable.
 
 ```powershell
 python scripts/check_xen10.py C:\path\to\UrJTAG\jtag.exe

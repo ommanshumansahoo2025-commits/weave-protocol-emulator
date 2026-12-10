@@ -1,4 +1,10 @@
-# Host interface
+# Loading firmware and exchanging data
+
+I use a small SPI command interface to load programs, supply outgoing bytes
+and read results. The host can read each instruction back before starting
+an engine, which helps detect a failed upload.
+
+## Wiring and clock rate
 
 SPI mode 0, MSB first. UI0=SCLK, UI1=MOSI, UI2=CS_n, UO0=MISO.
 SCLK must be no faster than system clock/8; leave CS high for at least four
@@ -6,7 +12,9 @@ system clocks between frames. Program loading runs from the system clock.
 The board's programming JTAG interface and this firmware SPI interface are
 separate connections.
 
-Each request is exactly eight bytes: `A5 cmd addr data[31:24] data[23:16]
+## Request and response frames
+
+Each request contains exactly eight bytes, in the order `A5 cmd addr data[31:24] data[23:16]
 data[15:8] data[7:0] CRC`. CRC-8 has polynomial 0x07, initial 0, no reflection,
 no final XOR, and covers the preceding seven bytes. A command commits only
 after CS rises with exactly 64 bits, correct magic, and correct CRC.
@@ -15,6 +23,10 @@ Response is eight bytes: `5A status addr data[31:24] data[23:16] data[15:8]
 data[7:0] CRC`. The response belongs to the **previous** frame. `Host.command`
 sends the command, then a PING frame to read its response. There is no automatic
 retry of side-effecting operations after uncertain communication.
+
+## Commands
+
+Command numbers in this table are hexadecimal.
 
 | Cmd | Operation | Address/data |
 |---|---|---|
@@ -30,20 +42,33 @@ retry of side-effecting operations after uncertain communication.
 | 0D / 0E | engine debug lane 0 / 1 | fault, running, PC, OSR, ISR |
 | 10 / 11 | read lane 0 / 1 program word | address 0-63; stopped only |
 
-Control bits: 0 start0, 1 start1, 2 stop0, 3 stop1, 4 clear engine faults and
-events, 5 arm trace, 6 clear trace, 7 stop trace, 8 flush lane0 queues,
-9 flush lane1 queues, 10 clear transport fault. Other bits must be zero.
+## Control requests
+
+| Bit | Effect when set |
+|---|---|
+| 0 / 1 | Start lane 0 / 1 at the PC in the address byte |
+| 2 / 3 | Stop lane 0 / 1 |
+| 4 | Clear engine faults and shared events |
+| 5 | Arm the trace recorder |
+| 6 | Clear the trace recorder |
+| 7 | Stop capture |
+| 8 / 9 | Flush lane 0 / 1 byte queues |
+| 10 | Clear the transport fault |
+
+Other control bits must be zero.
 Start and stop of the same lane together are invalid. Start or queue flush
 requires the lane already stopped. Mask changes require both stopped and
 cannot overlap ownership. Start while emergency stop/deselection is active
 is rejected. Separate trace clear and arm requests are required.
 
-Status codes: 0 OK, 1 frame/CRC error, 2 unknown command, 3 busy, 4 invalid
+## Status and debugging
+
+Response codes are 0 OK, 1 frame/CRC error, 2 unknown command, 3 busy, 4 invalid
 range/control, 5 empty, 6 full, 7 pin ownership collision. Rejected commands
 have no requested side effects. Bad frame errors also set a sticky transport
 fault. FIFO full/empty responses do not set that transport fault.
 
-Main status word:
+The main status word has the following fields.
 
 | Bits | Meaning |
 |---|---|
@@ -63,7 +88,10 @@ Mask status is `[15:8] mask1`, `[7:0] mask0`.
 Debug is `[31:28] fault`, `[27] running`, `[26:22] zero`, `[21:16] PC`,
 `[15:8] OSR`, `[7:0] ISR`.
 
-Example with a board-specific SPI callable:
+## Uploading a UART program
+
+Supply a transfer function for your SPI adapter. It must send and receive
+all eight bytes with CS held low for the complete frame.
 
 ```python
 from weave import Host, assemble
@@ -75,6 +103,8 @@ chip.load(0, assemble(Path("examples/uart_tx.wv").read_text()))
 chip.send(0, 0x55)
 chip.start(1)
 ```
+
+## Feeding the I2C example
 
 For `i2c_write.wv`, queue `len(bytes)-1`, then the address/write byte and
 payload. RX returns 0 for ACK, 2 for NACK; NACK branches to STOP. For example,

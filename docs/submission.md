@@ -1,52 +1,44 @@
-# Submission record
+# Design and evidence package
 
-Official competition: https://blog.janestreet.com/protocol-emulator-asic-competition/
+I have kept the firmware, tests and implementation reports together so a
+reviewer can trace the examples back to the hardware that ran them.
 
-Deadline: January 18, 2027, 23:59 Anywhere on Earth, which is January 19,
-2027, 17:29 India Standard Time. Recheck the official page before submitting.
+## Start with the firmware
 
-## Required material
+The [custom challenge program](../examples/custom_challenge.wv) demonstrates
+the timing instructions with a new request and response format. The
+[write-up](writeup.md) explains how the program produces its response, and
+the [waveform](challenge-waveform.svg) shows the result on the routed netlist.
+The [host guide](host.md) describes how the program reaches instruction memory.
 
-- Public repository containing RTL, tests, architecture/ISA documentation,
-  assembler/host tooling, example firmware, and verification write-up.
-- Passing Tiny Tapeout CMOS5L 8x4 GDS build and precheck.
-- Gate-level simulation evidence is strongly recommended by the organizers.
-- Describe AI use accurately. A video is optional and would strengthen the
-  flexibility demonstration if it shows firmware changing on the same device.
+The same architecture runs UART TX/RX, four SPI modes, I2C writes and a JTAG
+DR scan. The [examples directory](../examples) contains the assembly and
+generated instruction images. The [test suite](../test/test_weave.py) loads
+these programs through the chip's SPI interface and checks the pin behavior.
 
-As of December 4, 2026, the organizers say the final submission form will
-appear closer to the deadline. Submission remains open as an action for the
-entrant once that form is available.
+## Identify the layout
 
-## Confirmed submission package
+The official Tiny Tapeout run built the layout from commit
+`8c5e4375db49aa617a42308c3c94e2146ffddd13`. Its GDS, precheck and gate-level
+jobs passed. The `tt_submission` artifact includes the layout and functional
+netlist. The `gatelevel_test_results` artifact includes the waveform and
+test results. [Official workflow](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
 
-The [repository](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator)
-contains the sources, assembler, examples and verification write-up. Make
-the repository public before submitting its URL. The
-[official workflow](https://github.com/ommanshumansahoo2025-commits/weave-protocol-emulator/actions/runs/47081398041)
-produced the `tt_submission` layout archive from `8c5e4375db49aa617a42308c3c94e2146ffddd13`.
-Its three jobs passed. The [ASIC report](../reports/asic.json) records
-archive and GDS checksums, 10 prechecks, 8 gate-level tests, timing
-and electrical warnings. Subsequent changes to the verification harness
-and documentation preserve the hardened Verilog.
+The [ASIC report](../reports/asic.json) records the GDS and archive checksums,
+PDK version, timing results and electrical warnings. The [recorded metrics](../reports/asic-metrics.csv)
+give the per-corner values. Source identity checks link the current RTL
+to the hardened revision. [Verification record](../reports/review-verification.json)
 
-## Optional demonstration material
+## Follow the other measurements
 
-`reports/status.json` records actual tool results and source hashes.
-Keep the full build/precheck artifacts from GitHub Actions. Add physical
-Xen-10 captures with clock rate, pin wiring, program image/hash, expected
-decoded data, measured output intervals, and the unchanged FPGA bitstream.
+The December 7 regression exercised 820 programs across four fixed seeds.
+The [verification guide](../verification/README.md) explains how to reproduce
+the engine, software, protocol and FIFO checks.
 
-A short demonstration sequence:
+The [Xen-10 measurements](../reports/xen10-board.json) record 512 physical
+pin snapshots. The [FPGA guide](../fpga/README.md) provides wiring, switches
+and the programming files used for that test.
 
-1. Show the unchanged RTL/bitstream hash and load UART/SPI firmware.
-2. Load I2C/JTAG firmware without changing the FPGA configuration.
-3. Load the custom challenge protocol and show the computed response.
-4. Capture a waveform, compile it to firmware, and replay it.
-5. Change one recorded value for deliberate fault injection, then show
-   the changed waveform and the same hardware image.
-
-## Final gates
-
-Enter the public repository URL in the organizer's final submission form
-once it opens. Keep the workflow link and layout archive with the entry.
+The project uses Apache-2.0, with the original Tiny Tapeout template license
+retained. My [AI assistance declaration](writeup.md#ai-assistance-declaration)
+describes where AI contributed to development and verification.
